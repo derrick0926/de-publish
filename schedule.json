@@ -1,12 +1,14 @@
 {
- "rev": 63,
+ "rev": 64,
  "items": [
   {
    "id": "ca4a0d0788ba",
    "at": "2026-11-29T20:00:00+08:00",
-   "status": "scheduled",
+   "status": "publishing",
    "title": "CASE-005 Heineken〈Pub Succession〉是史上最成功的失敗廣告嗎？",
-   "kind": "material"
+   "kind": "material",
+   "prev_status": "scheduled",
+   "dispatched_at": "2026-11-29T20:00:04+08:00"
   },
   {
    "id": "6b7d4e1233f8",
@@ -16,5 +18,5 @@
    "kind": "material"
   }
  ],
- "updated_at": "2026-11-28T20:06:25+08:00"
+ "updated_at": "2026-11-29T20:00:04+08:00"
 }
