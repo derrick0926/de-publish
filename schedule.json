@@ -1,15 +1,6 @@
 {
- "rev": 70,
+ "rev": 71,
  "items": [
-  {
-   "id": "2026-11-30-f100e27de964",
-   "at": "2026-11-30T18:00:00+08:00",
-   "status": "publishing",
-   "title": "速報 BRAND-002 Polestar 該當「聰明人開的 Tesla」：學 Corvette 一年 1 美元租給太空人",
-   "kind": "flash",
-   "prev_status": "scheduled",
-   "dispatched_at": "2026-11-30T18:00:04+08:00"
-  },
   {
    "id": "6b7d4e1233f8",
    "at": "2026-11-30T20:00:00+08:00",
@@ -25,5 +16,5 @@
    "kind": "flash"
   }
  ],
- "updated_at": "2026-11-30T18:00:04+08:00"
+ "updated_at": "2026-11-30T18:01:51+08:00"
 }
