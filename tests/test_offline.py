@@ -91,7 +91,7 @@ class Fake:
             n_img = len(POST["fb"].get("images") or POST["fb"].get("media") or [])
             assert body[f"attached_media[{n_img - 1}]"].startswith('{"media_fbid"') and f"attached_media[{n_img}]" not in body
             if n_img == 2:
-                assert body["message"] == "第一段\n\u3000\n第二段", repr(body["message"])
+                assert body["message"] == "第一段\n\u2800\n第二段", repr(body["message"])
             assert [body[f"attached_media[{k}]"] for k in range(n_img)] == ['{"media_fbid":"%s"}' % i for i in self.photos], "照順序附圖"
             return 200, {"id": "P_post1"}
         if u.endswith("/P_post1/comments") or u.endswith("/P_vid1/comments"):
@@ -286,6 +286,31 @@ def test_flash_single_image_and_fb():
         assert f.th_media == "image:01.png"
         assert f.uploaded == ["01.png"]
     _with_post(FLASH_ONE, go)
+
+
+POST_TH_IMG = {**POST, "threads": {**POST["threads"], "images": ["ig-01.jpg", "ig-02.jpg"]}}
+
+
+def test_material_threads_uses_ig_images():
+    """一般素材（2026-11-30 起）：Threads 主文用 IG 同一組圖做輪播，第一則回覆仍是純文字 CTA＋vocus 連結；IG 與 Threads 各自暫放、發完都刪。"""
+    def go():
+        setup([item(2)])
+        f = Fake(); c.http = f
+        assert publish.main([]) == 0
+        st = json.loads((c.STATE / "abc123.json").read_text())
+        assert set(st["done"]) == {"fb_post", "fb_comment", "ig", "threads", "threads_reply"}, st
+        assert f.th_media == "carousel" and [n for _, n in f.th_kids] == ["ig-01.jpg", "ig-02.jpg"], f.th_kids
+        assert f.threads_reply == POST["threads"]["reply"]
+        assert not (c.ROOT / "tmp" / "abc123").exists(), "公開 repo 的圖要刪掉"
+    _with_post(POST_TH_IMG, go)
+
+
+def test_blank_line_braille_and_old_packages():
+    """空行換成盲文空白 U+2800；舊貼文包裡的全形空白行也換掉；已換過的不重複換。"""
+    k = publish.keep_blank_lines
+    assert k("A\n\nB") == "A\n\u2800\nB"
+    assert k("A\n\u3000\nB") == "A\n\u2800\nB"
+    assert k(k("A\n\nB")) == k("A\n\nB")
 
 
 # ── 網址圖／網址影片（scripts/media.py，2026-11-27）：下載與 R2 用假的 ──

@@ -1,4 +1,4 @@
-"""發佈：把到時間的貼文發到 FB（多圖＋粉專留言 vocus 連結）、IG（輪播）、Threads（純文字；速報主文可帶圖）。
+"""發佈：把到時間的貼文發到 FB（多圖＋粉專留言 vocus 連結）、IG（輪播）、Threads（主文可帶圖：一般素材 2026-11-30 起用 IG 同一組圖、速報用 Derrick 加的媒體；回覆純文字）。
 
 用法：python scripts/publish.py [--ids id1,id2] [--force]
   沒給 --ids：處理排程表裡 status=publishing 的，以及已到時間的 scheduled／preview。
@@ -9,7 +9,8 @@
   {"id", "code", "line", "title", "vocus_url",
    "fb": {"message", "images": ["fb-01.jpg", …], "comment"},
    "ig": {"caption", "images": ["ig-01.jpg", …]},
-   "threads": {"text", "reply"}}   # reply（2026-11-27 起）：第一則回覆，放 CTA 與 vocus 連結；沒有就不發回覆
+   "threads": {"text", "reply", "images": ["ig-01.jpg", …]}}   # reply（2026-11-27 起）：第一則回覆，放 CTA 與 vocus 連結；沒有就不發回覆
+                                                         # images（2026-11-30 起）：和 IG 同一組 4:5 圖，掛在主文（1 張單圖、2–10 張輪播）；沒有就純文字
 速報（2026-11-27 起，kind=flash／digest）：
   {"id", "kind", "code", "title", "platforms": ["threads", …],
    "threads": {"posts": ["主文", "回覆 1", "回覆 2", …], "images": ["01.jpg", …],   # 第一則主文（媒體全掛這則：1 個單則、2–10 個輪播），其餘依序串成純文字回覆
@@ -63,14 +64,15 @@ def threads_posts(post) -> list[str]:
 
 # ---------- 文字 ----------
 def keep_blank_lines(text: str) -> str:
-    """段落之間的空行放全形空白（U+3000），FB、IG、Threads 才不會把空行吃掉（Derrick 2026-11-26）。
+    """段落之間的空行放盲文空白（U+2800「⠀」），FB、IG、Threads 才不會把空行吃掉（Derrick 2026-11-26）。
+    2026-11-30 起不用全形空白（U+3000）：它是空白字元，電腦版會把那行壓窄；舊貼文包裡的全形空白行在這裡一併換掉。
     貼文包在私人 repo 產生時已經換好；這裡再保險一次（已換過的不會重複換）。"""
     lines = [l.rstrip() for l in (text or "").strip("\n").split("\n")]
     while lines and not lines[0].strip():
         lines.pop(0)
     while lines and not lines[-1].strip():
         lines.pop()
-    return "\n".join("\u3000" if not l.strip() else l for l in lines)
+    return "\n".join("\u2800" if not l.strip() else l for l in lines)
 
 
 # ---------- 讀貼文 ----------
