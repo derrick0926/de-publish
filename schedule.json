@@ -1,20 +1,20 @@
 {
- "rev": 66,
+ "rev": 68,
  "items": [
+  {
+   "id": "2026-11-30-f100e27de964",
+   "at": "2026-11-30T18:00:00+08:00",
+   "status": "scheduled",
+   "title": "速報 BRAND-002 Polestar 該當「聰明人開的 Tesla」：學 Corvette 一年 1 美元租給太空人",
+   "kind": "flash"
+  },
   {
    "id": "6b7d4e1233f8",
    "at": "2026-11-30T20:00:00+08:00",
    "status": "scheduled",
    "title": "B2B-002 LinkedIn：讓 B2B 品牌更「好買」，有說服力的活動成為策略資產的機率高 1.7 倍",
    "kind": "material"
-  },
-  {
-   "id": "2026-11-30-7b8ecfcacded",
-   "at": "2026-11-30T21:30:00+08:00",
-   "status": "scheduled",
-   "title": "速報 CASE-001 肯德基在小紅書過「電影情人節」：三張致敬海報〈You eat, I eat〉把留言區玩爆",
-   "kind": "flash"
   }
  ],
- "updated_at": "2026-11-30T13:48:42+08:00"
+ "updated_at": "2026-11-30T14:01:30+08:00"
 }
