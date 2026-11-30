@@ -1,13 +1,15 @@
 {
- "rev": 73,
+ "rev": 74,
  "items": [
   {
    "id": "2026-11-30-7b8ecfcacded",
    "at": "2026-11-30T21:30:00+08:00",
-   "status": "scheduled",
+   "status": "publishing",
    "title": "速報 CASE-001 肯德基在小紅書過「電影情人節」：三張致敬海報〈You eat, I eat〉把留言區玩爆",
-   "kind": "flash"
+   "kind": "flash",
+   "prev_status": "scheduled",
+   "dispatched_at": "2026-11-30T21:30:05+08:00"
   }
  ],
- "updated_at": "2026-11-30T20:02:17+08:00"
+ "updated_at": "2026-11-30T21:30:05+08:00"
 }
