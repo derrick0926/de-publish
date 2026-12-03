@@ -1,12 +1,14 @@
 {
- "rev": 91,
+ "rev": 92,
  "items": [
   {
    "id": "2026-12-03-dc1a346a23f0",
    "at": "2026-12-03T21:25:00+08:00",
-   "status": "scheduled",
+   "status": "publishing",
    "title": "速報 CASE-001 Apple〈All Day Long〉：身障爸媽的一天，配上龐克版〈公車上的輪子〉",
-   "kind": "flash"
+   "kind": "flash",
+   "prev_status": "scheduled",
+   "dispatched_at": "2026-12-03T21:25:04+08:00"
   },
   {
    "id": "2026-12-03-495fbd443394",
@@ -37,5 +39,5 @@
    "kind": "flash"
   }
  ],
- "updated_at": "2026-12-03T20:01:46+08:00"
+ "updated_at": "2026-12-03T21:25:04+08:00"
 }
