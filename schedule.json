@@ -1,5 +1,5 @@
 {
- "rev": 84,
+ "rev": 85,
  "items": [
   {
    "id": "2026-12-03-0f29c06b75ee",
@@ -28,7 +28,14 @@
    "status": "scheduled",
    "title": "速報 AWARD-001 The Drum Awards for Social Purpose：M&M's「保護花生」拿全場大獎",
    "kind": "flash"
+  },
+  {
+   "id": "2026-12-03-b167b96a1370",
+   "at": "2026-12-04T10:00:00+08:00",
+   "status": "scheduled",
+   "title": "速報 AI-001 Meta 的 AI 代理人項鍊 Muse Charm 定價 299 美元，綁一年 Verizon 5G：想繞過蘋果的 App Store",
+   "kind": "flash"
   }
  ],
- "updated_at": "2026-12-03T16:38:30+08:00"
+ "updated_at": "2026-12-03T16:51:36+08:00"
 }
