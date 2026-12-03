@@ -1,5 +1,5 @@
 {
- "rev": 82,
+ "rev": 83,
  "items": [
   {
    "id": "2026-12-03-0fd044275722",
@@ -30,7 +30,14 @@
    "status": "scheduled",
    "title": "速報 CASE-001 Apple〈All Day Long〉：身障爸媽的一天，配上龐克版〈公車上的輪子〉",
    "kind": "flash"
+  },
+  {
+   "id": "2026-12-03-495fbd443394",
+   "at": "2026-12-03T23:10:00+08:00",
+   "status": "scheduled",
+   "title": "速報 AWARD-001 The Drum Awards for Social Purpose：M&M's「保護花生」拿全場大獎",
+   "kind": "flash"
   }
  ],
- "updated_at": "2026-12-03T16:34:42+08:00"
+ "updated_at": "2026-12-03T16:35:48+08:00"
 }
