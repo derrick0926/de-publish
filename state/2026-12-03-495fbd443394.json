@@ -3,7 +3,8 @@
  "done": {
   "fb_post": "617157538156667_122211393326905988",
   "fb_comment": "122211393326905988_2042932086395077",
-  "threads": "18454769149127179"
+  "threads": "18454769149127179",
+  "threads_reply": "18251888953311710"
  },
  "errors": {},
  "links": {
@@ -11,5 +12,5 @@
   "threads": "https://www.threads.com/@de.marketing_archive/post/Dgfa3xMG3lz"
  },
  "scheduled_at": "2026-12-03T23:10:00+08:00",
- "updated_at": "2026-12-03T23:11:10+08:00"
+ "updated_at": "2026-12-03T23:11:19+08:00"
 }
