@@ -1,12 +1,14 @@
 {
- "rev": 87,
+ "rev": 88,
  "items": [
   {
    "id": "2026-12-03-0f29c06b75ee",
    "at": "2026-12-03T18:00:00+08:00",
-   "status": "scheduled",
+   "status": "publishing",
    "title": "速報 BRAND-001 巴菲特離世：他從沒經營自己，卻留下一整套個人 IP 符號",
-   "kind": "flash"
+   "kind": "flash",
+   "prev_status": "scheduled",
+   "dispatched_at": "2026-12-03T18:00:04+08:00"
   },
   {
    "id": "2026-12-03-ac792acabd0d",
@@ -51,5 +53,5 @@
    "kind": "flash"
   }
  ],
- "updated_at": "2026-12-03T17:57:17+08:00"
+ "updated_at": "2026-12-03T18:00:04+08:00"
 }
