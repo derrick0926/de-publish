@@ -1,15 +1,6 @@
 {
- "rev": 90,
+ "rev": 91,
  "items": [
-  {
-   "id": "2026-12-03-ac792acabd0d",
-   "at": "2026-12-03T20:00:00+08:00",
-   "status": "publishing",
-   "title": "速報 SEASON-002 被 ICE 拘留的移民透過電話合唱〈I'll Be Home for Christmas〉：全美國人都能加入這場合唱",
-   "kind": "flash",
-   "prev_status": "scheduled",
-   "dispatched_at": "2026-12-03T20:00:05+08:00"
-  },
   {
    "id": "2026-12-03-dc1a346a23f0",
    "at": "2026-12-03T21:25:00+08:00",
@@ -46,5 +37,5 @@
    "kind": "flash"
   }
  ],
- "updated_at": "2026-12-03T20:00:05+08:00"
+ "updated_at": "2026-12-03T20:01:46+08:00"
 }
