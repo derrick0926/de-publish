@@ -1,5 +1,5 @@
 {
- "rev": 85,
+ "rev": 86,
  "items": [
   {
    "id": "2026-12-03-0f29c06b75ee",
@@ -35,7 +35,14 @@
    "status": "scheduled",
    "title": "速報 AI-001 Meta 的 AI 代理人項鍊 Muse Charm 定價 299 美元，綁一年 Verizon 5G：想繞過蘋果的 App Store",
    "kind": "flash"
+  },
+  {
+   "id": "2026-12-03-3ce50b50584c",
+   "at": "2026-12-04T12:00:00+08:00",
+   "status": "scheduled",
+   "title": "速報 AI-002 科技廣告的「蠢黃金年代」：OpenAI、Copilot、Ring 的 AI 廣告，為什麼一支比一支讓人反感",
+   "kind": "flash"
   }
  ],
- "updated_at": "2026-12-03T16:51:36+08:00"
+ "updated_at": "2026-12-03T16:56:17+08:00"
 }
