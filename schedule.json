@@ -1,15 +1,6 @@
 {
- "rev": 83,
+ "rev": 84,
  "items": [
-  {
-   "id": "2026-12-03-0fd044275722",
-   "at": "2026-12-03T15:55:00+08:00",
-   "status": "publishing",
-   "title": "速報 SEASON-001 Spotify Wrapped 2026：聲音雙胞胎",
-   "kind": "flash",
-   "prev_status": "scheduled",
-   "dispatched_at": "2026-12-03T15:55:04+08:00"
-  },
   {
    "id": "2026-12-03-0f29c06b75ee",
    "at": "2026-12-03T18:00:00+08:00",
@@ -39,5 +30,5 @@
    "kind": "flash"
   }
  ],
- "updated_at": "2026-12-03T16:35:48+08:00"
+ "updated_at": "2026-12-03T16:38:30+08:00"
 }
