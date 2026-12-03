@@ -1,5 +1,5 @@
 {
- "rev": 80,
+ "rev": 81,
  "items": [
   {
    "id": "2026-12-03-0fd044275722",
@@ -9,6 +9,13 @@
    "kind": "flash",
    "prev_status": "scheduled",
    "dispatched_at": "2026-12-03T15:55:04+08:00"
+  },
+  {
+   "id": "2026-12-03-495fbd443394",
+   "at": "2026-12-03T17:00:00+08:00",
+   "status": "scheduled",
+   "title": "速報 AWARD-001 The Drum Awards for Social Purpose：M&M's「保護花生」拿全場大獎",
+   "kind": "flash"
   },
   {
    "id": "2026-12-03-0f29c06b75ee",
@@ -32,5 +39,5 @@
    "kind": "flash"
   }
  ],
- "updated_at": "2026-12-03T16:21:17+08:00"
+ "updated_at": "2026-12-03T16:29:14+08:00"
 }
