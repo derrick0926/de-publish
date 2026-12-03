@@ -1,5 +1,5 @@
 {
- "rev": 78,
+ "rev": 79,
  "items": [
   {
    "id": "2026-12-03-0fd044275722",
@@ -16,7 +16,14 @@
    "status": "scheduled",
    "title": "速報 SEASON-002 被 ICE 拘留的移民透過電話合唱〈I'll Be Home for Christmas〉：全美國人都能加入這場合唱",
    "kind": "flash"
+  },
+  {
+   "id": "2026-12-03-dc1a346a23f0",
+   "at": "2026-12-03T21:25:00+08:00",
+   "status": "scheduled",
+   "title": "速報 CASE-001 Apple〈All Day Long〉：身障爸媽的一天，配上龐克版〈公車上的輪子〉",
+   "kind": "flash"
   }
  ],
- "updated_at": "2026-12-03T15:55:59+08:00"
+ "updated_at": "2026-12-03T16:14:03+08:00"
 }
