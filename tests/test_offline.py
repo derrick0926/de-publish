@@ -104,6 +104,8 @@ class Fake:
             return 200, {"id": f"ct{self.n}"}
         if u.endswith("/IG/media_publish"):
             return 200, {"id": "igm1"}
+        if u.endswith("/T/threads") and method == "GET":   # 防重發：列出自己最近的貼文
+            return 200, {"data": getattr(self, "existing", [])}
         if u.endswith("/T/threads") and (body.get("is_carousel_item") or body.get("media_type") == "CAROUSEL"):
             # 速報帶圖：輪播子項不算一則貼文
             if body.get("is_carousel_item"):
@@ -422,6 +424,32 @@ def test_retry_via_schedule_force():
         st = json.loads((c.STATE / "abc123.json").read_text())
         assert st["result"] == "done" and st["done"]["threads"] == "th0" and "threads_reply" in st["done"]
         assert FLASH["threads"]["posts"][0] not in f.th_texts and len(f.th_texts) == 2, "只補兩則回覆，主文不重發"
+    _with_post(FLASH, go)
+
+
+def test_threads_main_already_out_not_reposted():
+    """12/03 SEASON-001：主文發出後程式中斷、狀態檔沒記到；重跑要認出那則、只補回覆。"""
+    def go():
+        setup([{**item(5), "kind": "flash"}])
+        f = Fake(); c.http = f
+        ts = (c.now() - timedelta(minutes=3)).astimezone(c.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+        f.existing = [{"id": "other", "text": "別則", "timestamp": ts},
+                      {"id": "th0", "text": publish.keep_blank_lines(FLASH["threads"]["posts"][0]), "timestamp": ts}]
+        assert publish.main([]) == 0
+        st = json.loads((c.STATE / "abc123.json").read_text())
+        assert st["done"]["threads"] == "th0" and {"threads_reply", "threads_reply2"} <= set(st["done"]), st
+        assert len(f.th_texts) == 2 and f.th_texts[0] == publish.keep_blank_lines(FLASH["threads"]["posts"][1]), f.th_texts
+    _with_post(FLASH, go)
+
+
+def test_threads_old_same_text_still_posts():
+    """很久以前發過一樣開頭的貼文不算（只看排程前 10 分鐘之後的）。"""
+    def go():
+        setup([{**item(2), "kind": "flash"}])
+        f = Fake(); c.http = f
+        f.existing = [{"id": "old", "text": FLASH["threads"]["posts"][0], "timestamp": "2026-01-01T00:00:00+0000"}]
+        assert publish.main([]) == 0
+        assert len(f.th_texts) == 3
     _with_post(FLASH, go)
 
 

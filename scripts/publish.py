@@ -118,9 +118,14 @@ class Resolved:
         self.tmpdir: "Path | None" = None
 
     def cleanup(self, todo_id: str):
+        """發完清理。清理失敗只警告、不丟錯：貼文已經發出去了，丟錯會讓呼叫端以為沒發成功、
+        狀態檔沒記到，重跑就重發（2026-12-03 SEASON-001：Threads 主文發出後刪 tmp 的 push 失敗，回覆就沒發）。"""
         if self.staged:
-            unstage_images(todo_id)
-        m.r2_delete(self.r2_keys)
+            safe_unstage(todo_id)
+        try:
+            m.r2_delete(self.r2_keys)
+        except Exception as e:
+            print(f"::warning::R2 清理失敗（{type(e).__name__}）：{str(e)[:200]}")
         if self.tmpdir:
             m.cleanup_dir(self.tmpdir)
 
@@ -267,6 +272,14 @@ def unstage_images(todo_id: str) -> None:
         c.commit_push(f"tmp: 刪除 {todo_id} 的圖", [f"tmp/{todo_id}"])
 
 
+def safe_unstage(todo_id: str) -> None:
+    """刪 tmp 圖；失敗只警告（之後任何一次成功的 push 會一起帶上刪除）。"""
+    try:
+        unstage_images(todo_id)
+    except c.ApiError as e:
+        print(f"::warning::刪除 tmp/{todo_id} 失敗：{e}")
+
+
 def ig_post(post, files, todo_id) -> str:
     ig, tok = c.env("META_IG_USER_ID"), c.env("META_PAGE_TOKEN")
     urls = stage_images(todo_id, post["ig"]["images"], files)
@@ -339,6 +352,28 @@ def threads_media(text: str, items: list[tuple[str, str]]) -> str:
     if rest > 0:
         time.sleep(rest)
     return threads_publish(uid, tok, cid)
+
+
+def _norm(t: str) -> str:
+    return "".join(ch for ch in (t or "") if not ch.isspace() and ch != "\u2800")
+
+
+def existing_thread(text: str, since) -> str:
+    """找「已經發出去、但狀態檔沒記到」的 Threads 主文：看最近 25 則自己的貼文，
+    時間在排程前 10 分鐘之後、內文（去空白後）前 120 字相同的就算同一則，回傳它的 id。
+    查詢失敗直接丟錯、不發：寧可這次失敗，也不要重發一則一樣的主文。"""
+    uid, tok = c.env("THREADS_USER_ID"), c.env("THREADS_TOKEN")
+    r = c.meta("GET", f"{c.THREADS}/{uid}/threads", params={"fields": "id,text,timestamp", "limit": 25, "access_token": tok})
+    want = _norm(keep_blank_lines(text))[:120]
+    for x in r.get("data", []):
+        ts = x.get("timestamp", "")
+        try:
+            t = c.parse(ts.replace("+0000", "+00:00"))
+        except Exception:
+            continue
+        if t >= since - c.timedelta(minutes=10) and want and _norm(x.get("text", ""))[:120] == want:
+            return x["id"]
+    return ""
 
 
 def threads_post(post, files=None, todo_id: str = "") -> str:
@@ -434,7 +469,7 @@ def publish_one(item: dict, force: bool) -> str:
                 try:
                     pid = ig_post(post, files, tid)
                 finally:
-                    unstage_images(tid)
+                    safe_unstage(tid)
             elif k.startswith("threads_reply"):
                 n = int(k[len("threads_reply"):] or 1)
                 parent = st["done"].get("threads" if n == 1 else reply_key(n - 1))
@@ -442,7 +477,11 @@ def publish_one(item: dict, force: bool) -> str:
                     raise c.ApiError("前一則 Threads 沒發成功，回覆跳過")
                 pid = threads_reply(post, parent, n)
             else:
-                pid = threads_post(post, files, tid)
+                pid = existing_thread(threads_posts(post)[0], at)
+                if pid:
+                    print("Threads 主文其實已經發出（上次狀態沒記到），沿用那則，不重發")
+                else:
+                    pid = threads_post(post, files, tid)
             st["done"][k] = pid
             st["errors"].pop(k, None)
             link = permalink(k, pid)

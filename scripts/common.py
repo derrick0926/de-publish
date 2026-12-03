@@ -33,6 +33,15 @@ class ApiError(Exception):
     pass
 
 
+# git 身分（2026-12-03 修）：原本只在 `git commit` 帶 -c user.name，但 `git pull --rebase` 重放本地 commit 時也要提交者身分。
+# Actions 機器沒設身分，發佈途中只要有人推了別的 commit（例：發文助手排下一則速報），rebase 就失敗並卡在半途，
+# 之後每次 pull 都是「not currently on a branch」→ push 失敗 5 次（12/03 SEASON-001 的 Threads 回覆因此沒發）。
+for _k, _v in (("GIT_AUTHOR_NAME", "github-actions[bot]"), ("GIT_COMMITTER_NAME", "github-actions[bot]"),
+               ("GIT_AUTHOR_EMAIL", "41898282+github-actions[bot]@users.noreply.github.com"),
+               ("GIT_COMMITTER_EMAIL", "41898282+github-actions[bot]@users.noreply.github.com")):
+    os.environ.setdefault(_k, _v)
+
+
 def now() -> datetime:
     return datetime.now(TPE)
 
@@ -190,16 +199,26 @@ def commit_push(msg: str, paths: list[str]) -> None:
     git("-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
         "commit", "-m", msg, "--quiet")
     for i in range(5):
-        if subprocess.run(["git", "-C", str(ROOT), "pull", "--rebase", "--quiet"]).returncode == 0 and \
-           subprocess.run(["git", "-C", str(ROOT), "push", "--quiet"]).returncode == 0:
+        if _pull_rebase() and subprocess.run(["git", "-C", str(ROOT), "push", "--quiet"]).returncode == 0:
             return
         time.sleep(5)
     raise ApiError("push 失敗 5 次")
 
 
+def _pull_rebase() -> bool:
+    """pull --rebase；失敗就 rebase --abort 回到原本的分支，避免卡在半途讓之後每次 pull／push 都失敗。"""
+    if subprocess.run(["git", "-C", str(ROOT), "pull", "--rebase", "--quiet"]).returncode == 0:
+        return True
+    gd = ROOT / ".git"
+    if (gd / "rebase-merge").exists() or (gd / "rebase-apply").exists():
+        subprocess.run(["git", "-C", str(ROOT), "rebase", "--abort"], capture_output=True)
+        print("::warning::pull --rebase 失敗，已 rebase --abort")
+    return False
+
+
 def pull() -> None:
     if not os.environ.get("DRY_GIT"):
-        git("pull", "--rebase", "--quiet", check=False)
+        _pull_rebase()
 
 
 # ---------- 排程表與狀態 ----------
