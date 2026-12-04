@@ -1,12 +1,14 @@
 {
- "rev": 97,
+ "rev": 98,
  "items": [
   {
    "id": "2026-12-03-3ce50b50584c",
    "at": "2026-12-04T12:00:00+08:00",
-   "status": "scheduled",
+   "status": "publishing",
    "title": "速報 AI-002 科技廣告的「蠢黃金年代」：OpenAI、Copilot、Ring 的 AI 廣告，為什麼一支比一支讓人反感",
-   "kind": "flash"
+   "kind": "flash",
+   "prev_status": "scheduled",
+   "dispatched_at": "2026-12-04T12:00:04+08:00"
   },
   {
    "id": "2026-12-03-b9f86688f0e4",
@@ -16,5 +18,5 @@
    "kind": "flash"
   }
  ],
- "updated_at": "2026-12-04T10:01:57+08:00"
+ "updated_at": "2026-12-04T12:00:04+08:00"
 }
