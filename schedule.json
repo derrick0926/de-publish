@@ -1,13 +1,15 @@
 {
- "rev": 99,
+ "rev": 100,
  "items": [
   {
    "id": "2026-12-03-b9f86688f0e4",
    "at": "2026-12-04T14:40:00+08:00",
-   "status": "scheduled",
+   "status": "publishing",
    "title": "速報 NEWS-001 Google 讓步：保留搜尋紀錄不必再同意拿去訓練 AI",
-   "kind": "flash"
+   "kind": "flash",
+   "prev_status": "scheduled",
+   "dispatched_at": "2026-12-04T14:40:04+08:00"
   }
  ],
- "updated_at": "2026-12-04T12:01:30+08:00"
+ "updated_at": "2026-12-04T14:40:04+08:00"
 }
